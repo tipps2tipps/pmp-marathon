@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMP Speed Run - Test Your PMP Knowledge</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome {
+            text-align: center;
+            color: white;
+        }
+
+        .logo {
+            font-size: 6em;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00f3ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .tagline {
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            color: #0a0e27;
+        }
+
+        .modes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .mode {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(185, 0, 255, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 3px solid #e0e0e0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .mode:hover {
+            transform: translateY(-5px);
+            border-color: #00f3ff;
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.3);
+        }
+
+        .mode-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+
+        .free-badge {
+            background: #00ff41;
+            color: #0a0e27;
+        }
+
+        .pro-badge {
+            background: #ff006e;
+            color: white;
+        }
+
+        .mode-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .mode-title {
+            font-size: 2em;
+            font-weight: 900;
+            color: #b900ff;
+            margin-bottom: 20px;
+        }
+
+        .mode-features {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .mode-features li {
+            padding: 12px 0;
+            font-size: 1.1em;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #00f3ff, #b900ff);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 243, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #b900ff;
+            border: 3px solid #b900ff;
+        }
+
+        .game {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .counter {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #b900ff;
+        }
+
+        .timer-box {
+            text-align: center;
+        }
+
+        .timer {
+            font-size: 4em;
+            font-weight: 900;
+            color: #ff006e;
+            line-height: 1;
+        }
+
+        .timer.warning {
+            animation: urgent 0.5s infinite;
+            color: #ff0000;
+        }
+
+        @keyframes urgent {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, #00ff41, #00cc33);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 2.5em;
+            font-weight: 900;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #b900ff;
+            color: #b900ff;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .control-btn:hover {
+            background: #b900ff;
+            color: white;
+        }
+
+        .progress {
+            background: rgba(0, 0, 0, 0.1);
+            height: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff41, #00f3ff);
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(185, 0, 255, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 5px solid #00f3ff;
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #0a0e27;
+            font-weight: 600;
+        }
+
+        .answers {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .answer {
+            background: white;
+            border: 3px solid #e0e0e0;
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .answer:hover:not(.disabled) {
+            border-color: #00f3ff;
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .answer.disabled {
+            cursor: not-allowed;
+        }
+
+        .answer.correct {
+            border-color: #00ff41;
+            background: rgba(0, 255, 65, 0.1);
+        }
+
+        .answer.wrong {
+            border-color: #ff006e;
+            background: rgba(255, 0, 110, 0.1);
+        }
+
+        .letter {
+            min-width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00f3ff, #b900ff);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .answer.correct .letter {
+            background: #00ff41;
+        }
+
+        .answer.wrong .letter {
+            background: #ff006e;
+        }
+
+        .answer-text {
+            flex: 1;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .explanation {
+            background: white;
+            border: 3px solid #00f3ff;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation h3 {
+            font-size: 1.5em;
+            color: #b900ff;
+            margin-bottom: 20px;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00f3ff, #b900ff);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.4);
+        }
+
+        .results {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .emoji {
+            font-size: 8em;
+            margin-bottom: 30px;
+        }
+
+        .final-score {
+            font-size: 5em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00f3ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 2em;
+            color: #0a0e27;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(185, 0, 255, 0.1));
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #00f3ff;
+        }
+
+        .stat-value {
+            font-size: 3em;
+            font-weight: 900;
+            color: #b900ff;
+            margin-bottom: 10px;
+        }
+
+        .breakdown {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .breakdown h3 {
+            font-size: 1.8em;
+            color: #b900ff;
+            margin-bottom: 20px;
+        }
+
+        .domain-stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0, 243, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .logo { font-size: 4em; }
+            .tagline { font-size: 1.3em; }
+            .modes { grid-template-columns: 1fr; }
+            .timer { font-size: 3em; }
+            .final-score { font-size: 3em; }
+            .card { padding: 30px 20px; }
+            .game { padding: 20px; }
+            .question-text { font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- WELCOME SCREEN -->
+        <div class="screen active" id="welcomeScreen">
+            <div class="welcome">
+                <div class="logo">⚡</div>
+                <h1>PMP SPEED RUN</h1>
+                <p class="tagline">Test Your PMP Knowledge. Fast.</p>
+                
+                <div class="card">
+                    <h2 style="margin-bottom: 30px; color: #b900ff;">Choose Your Challenge</h2>
+                    
+                    <div class="modes">
+                        <div class="mode">
+                            <div class="mode-badge free-badge">FREE</div>
+                            <div class="mode-icon">⚡</div>
+                            <div class="mode-title">Speed Run</div>
+                            <ul class="mode-features">
+                                <li>⏱️ 60 seconds</li>
+                                <li>📝 10 questions</li>
+                                <li>🎯 Quick practice</li>
+                                <li>🆓 Unlimited plays</li>
+                            </ul>
+                            <button class="btn" id="speedBtn">START SPEED RUN</button>
+                        </div>
+
+                        <div class="mode">
+                            <div class="mode-badge pro-badge">MARATHON</div>
+                            <div class="mode-icon">🏆</div>
+                            <div class="mode-title">Marathon</div>
+                            <ul class="mode-features">
+                                <li>⏱️ 10 minutes</li>
+                                <li>📝 50 questions</li>
+                                <li>💡 Full explanations</li>
+                                <li>📊 Analytics</li>
+                            </ul>
+                            <button class="btn" id="marathonBtn">START MARATHON</button>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 30px; color: #999;">
+                        💡 Speed Run for quick practice. Marathon for serious prep.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAME SCREEN -->
+        <div class="screen" id="gameScreen">
+            <div class="game">
+                <div class="game-header">
+                    <div class="counter" id="counter">Question 1/10</div>
+                    
+                    <div class="timer-box">
+                        <div class="timer" id="timer">60</div>
+                        <div style="font-size: 0.9em; color: #666;" id="timerLabel">Seconds</div>
+                    </div>
+                    
+                    <div class="score-box">
+                        <div class="score" id="score">0</div>
+                        <div style="font-size: 0.9em; opacity: 0.9; margin-top: 5px;">Correct</div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn" id="quitBtn">❌ Quit</button>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar" style="width: 1%"></div>
+                </div>
+
+                <div class="question-box">
+                    <div class="question-text" id="questionText">Loading...</div>
+                </div>
+
+                <div class="answers" id="answers"></div>
+
+                <div class="explanation" id="explanation">
+                    <h3>📚 Explanation</h3>
+                    <div id="explanationContent"></div>
+                    <button class="next-btn" id="nextBtn">NEXT QUESTION →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div class="screen" id="resultsScreen">
+            <div class="results">
+                <div class="emoji" id="emoji">🔥</div>
+                <div class="final-score" id="finalScore">0/10</div>
+                <div class="message" id="message">NICE TRY!</div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value" id="correctStat">0</div>
+                        <div style="font-size: 1em; color: #666; text-transform: uppercase;">Correct</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="wrongStat">0</div>
+                        <div style="font-size: 1em; color: #666; text-transform: uppercase;">Wrong</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="timeStat">0s</div>
+                        <div style="font-size: 1em; color: #666; text-transform: uppercase;">Time</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="accuracyStat">0%</div>
+                        <div style="font-size: 1em; color: #666; text-transform: uppercase;">Accuracy</div>
+                    </div>
+                </div>
+
+                <div class="breakdown" id="breakdown">
+                    <h3>📊 Performance by Domain</h3>
+                    <div id="domainStats"></div>
+                </div>
+
+                <button class="btn" id="playAgainBtn" style="margin-top: 30px;">🔄 PLAY AGAIN</button>
+                <br>
+                <button class="btn btn-secondary" id="homeBtn" style="margin-top: 15px;">← BACK HOME</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // GAME STATE
+        const game = {
+            mode: 'speed',
+            current: 0,
+            correct: 0,
+            wrong: 0,
+            timeLeft: 60,
+            totalTime: 60,
+            timer: null,
+            domains: {},
+            maxQuestions: 10
+        };
+
+        // QUESTIONS
+        const questions = [
+            {d:'Agile',q:"Your team's velocity dropped 40%. They say 'We spend 60% of our time fixing bugs.' What do you do FIRST?",a:[{l:'A',t:'Tell team to restore velocity to 40 points',c:false},{l:'B',t:'Reserve 30% of sprint capacity for bug fixes',c:true},{l:'C',t:'Pause ALL feature work for 2 sprints',c:false},{l:'D',t:'Replace underperforming developers',c:false}],e:"Reserve capacity for technical debt. Velocity = capacity, not target."},
+            {d:'Agile',q:"Team wants to skip retrospectives. 'We're self-organizing.' What do you do?",a:[{l:'A',t:'Let them skip',c:false},{l:'B',t:'Retrospectives are mandatory in Scrum',c:true},{l:'C',t:'Every other sprint',c:false},{l:'D',t:'Escalate to Coach',c:false}],e:"Retrospectives are mandatory. Self-org = HOW, not WHETHER."},
+            {d:'Agile',q:"PO says '50 points THIS sprint!' Team velocity: 40. What do you do?",a:[{l:'A',t:'Tell team increase to 50',c:false},{l:'B',t:'Prioritize critical, cut to 40',c:true},{l:'C',t:'Add developers',c:false},{l:'D',t:'Extend sprint to 3 weeks',c:false}],e:"Capacity fixed. Priority flexible, not capacity."},
+            {d:'Agile',q:"PO adds 10 points after Planning. Team at 40 max. 'Client urgent.' What?",a:[{l:'A',t:'Accept',c:false},{l:'B',t:'Reject—locked',c:false},{l:'C',t:'Swap: add 10, remove 10',c:true},{l:'D',t:'Add 10, overtime',c:false}],e:"Swap stories. Priority flexible, capacity not."},
+            {d:'Agile',q:"Velocity stable 40. PO plans 50. 'Always behind.' What?",a:[{l:'A',t:'Tell team increase',c:false},{l:'B',t:'Coach PO: Velocity = measurement, plan 40',c:true},{l:'C',t:'Plan 45 stretch',c:false},{l:'D',t:'Replace team',c:false}],e:"Velocity = capacity measurement, not target."},
+            {d:'EVM',q:"CFO asks 'Money's worth?' Spent $480K, worth $360K. Metric?",a:[{l:'A',t:'CV = -$120K',c:false},{l:'B',t:'CPI = 0.75',c:true},{l:'C',t:'SV',c:false},{l:'D',t:'EAC',c:false}],e:"CPI = EV/AC = efficiency per dollar."},
+            {d:'EVM',q:"CPI=0.85, SPI=1.15. Sponsor worried? Spent $600K, worth $510K.",a:[{l:'A',t:'Yes—CPI<1.0 over budget',c:true},{l:'B',t:'No—SPI>1.0 offsets',c:false},{l:'C',t:'No—only 15%',c:false},{l:'D',t:'Yes—both fail',c:false}],e:"CPI = 0.85 = 15% overrun trend."},
+            {d:'EVM',q:"Month 9. EAC = $1.5M (budget $1M). 'Find $500K or cancel.' What FIRST?",a:[{l:'A',t:'Cut scope',c:false},{l:'B',t:'Present options: scope, time, budget, cancel',c:true},{l:'C',t:'Commit $1M',c:false},{l:'D',t:'Request cancel',c:false}],e:"Present OPTIONS. Sponsor decides."},
+            {d:'Stakeholder',q:"Stakeholder: 'USELESS!' Matches requirements. What FIRST?",a:[{l:'A',t:'Show approval',c:false},{l:'B',t:'Understand what expected',c:true},{l:'C',t:'Escalate',c:false},{l:'D',t:'Explain meets requirements',c:false}],e:"Listen, understand gap, solve. Relationship > being right."},
+            {d:'Risk',q:"Competitor launches with your differentiator. 'Continue?' What FIRST?",a:[{l:'A',t:'Recommend cancel',c:false},{l:'B',t:'Pivot immediately',c:false},{l:'C',t:'Gather data: market research, feedback',c:true},{l:'D',t:'Continue—80% done',c:false}],e:"Gather DATA before deciding."}
+        ];
+
+        // EVENT LISTENERS
+        document.getElementById('speedBtn').addEventListener('click', () => startMode('speed'));
+        document.getElementById('marathonBtn').addEventListener('click', () => startMode('marathon'));
+        document.getElementById('quitBtn').addEventListener('click', quitGame);
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+        document.getElementById('playAgainBtn').addEventListener('click', playAgain);
+        document.getElementById('homeBtn').addEventListener('click', goHome);
+
+        // FUNCTIONS
+        function startMode(mode) {
+            game.mode = mode;
+            game.maxQuestions = mode === 'speed' ? 10 : 50;
+            game.totalTime = mode === 'speed' ? 60 : 600;
+            startGame();
+        }
+
+        function startGame() {
+            // Shuffle
+            for (let i = questions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [questions[i], questions[j]] = [questions[j], questions[i]];
+            }
+
+            game.current = 0;
+            game.correct = 0;
+            game.wrong = 0;
+            game.timeLeft = game.totalTime;
+            game.domains = {};
+
+            document.getElementById('score').textContent = '0';
+            document.getElementById('timer').textContent = game.mode === 'speed' ? '60' : '10:00';
+            document.getElementById('timerLabel').textContent = game.mode === 'speed' ? 'Seconds' : 'Minutes';
+
+            showScreen('gameScreen');
+            loadQuestion();
+            startTimer();
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function loadQuestion() {
+            if (game.current >= game.maxQuestions) {
+                endGame();
+                return;
+            }
+
+            const q = questions[game.current];
+
+            document.getElementById('counter').textContent = `Question ${game.current + 1}/${game.maxQuestions}`;
+            const progress = ((game.current + 1) / game.maxQuestions) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('questionText').textContent = q.q;
+
+            document.getElementById('explanation').classList.remove('show');
+
+            const grid = document.getElementById('answers');
+            grid.innerHTML = '';
+
+            q.a.forEach(ans => {
+                const div = document.createElement('div');
+                div.className = 'answer';
+                div.innerHTML = `
+                    <div class="letter">${ans.l}</div>
+                    <div class="answer-text">${ans.t}</div>
+                `;
+                div.addEventListener('click', () => selectAnswer(ans.l));
+                grid.appendChild(div);
+            });
+        }
+
+        function selectAnswer(letter) {
+            const q = questions[game.current];
+            const correctAns = q.a.find(a => a.c === true);
+            const isCorrect = letter === correctAns.l;
+
+            if (!game.domains[q.d]) {
+                game.domains[q.d] = { correct: 0, total: 0 };
+            }
+            game.domains[q.d].total++;
+
+            document.querySelectorAll('.answer').forEach(ans => {
+                ans.classList.add('disabled');
+                ans.style.pointerEvents = 'none';
+                const ansLetter = ans.querySelector('.letter').textContent;
+
+                if (ansLetter === correctAns.l) {
+                    ans.classList.add('correct');
+                } else if (ansLetter === letter && !isCorrect) {
+                    ans.classList.add('wrong');
+                }
+            });
+
+            if (isCorrect) {
+                game.correct++;
+                game.domains[q.d].correct++;
+                document.getElementById('score').textContent = game.correct;
+            } else {
+                game.wrong++;
+            }
+
+            if (game.mode === 'marathon') {
+                document.getElementById('explanationContent').innerHTML = `<p>${q.e}</p>`;
+                document.getElementById('explanation').classList.add('show');
+            } else {
+                setTimeout(() => {
+                    game.current++;
+                    loadQuestion();
+                }, 1500);
+            }
+        }
+
+        function nextQuestion() {
+            game.current++;
+            loadQuestion();
+        }
+
+        function startTimer() {
+            game.timer = setInterval(() => {
+                game.timeLeft--;
+
+                if (game.mode === 'marathon') {
+                    const minutes = Math.floor(game.timeLeft / 60);
+                    const seconds = game.timeLeft % 60;
+                    document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                } else {
+                    document.getElementById('timer').textContent = game.timeLeft;
+                }
+
+                if (game.timeLeft <= 10) {
+                    document.getElementById('timer').classList.add('warning');
+                }
+
+                if (game.timeLeft <= 0) {
+                    clearInterval(game.timer);
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function quitGame() {
+            if (confirm('Quit? Progress will be lost.')) {
+                clearInterval(game.timer);
+                goHome();
+            }
+        }
+
+        function endGame() {
+            clearInterval(game.timer);
+
+            const timeUsed = game.totalTime - game.timeLeft;
+            const accuracy = Math.round((game.correct / game.maxQuestions) * 100);
+
+            document.getElementById('finalScore').textContent = `${game.correct}/${game.maxQuestions}`;
+            document.getElementById('correctStat').textContent = game.correct;
+            document.getElementById('wrongStat').textContent = game.wrong;
+
+            if (game.mode === 'speed') {
+                document.getElementById('timeStat').textContent = timeUsed + 's';
+            } else {
+                const minutes = Math.floor(timeUsed / 60);
+                const seconds = timeUsed % 60;
+                document.getElementById('timeStat').textContent = `${minutes}m ${seconds}s`;
+            }
+
+            document.getElementById('accuracyStat').textContent = accuracy + '%';
+
+            let emoji, message;
+            if (accuracy >= 90) { emoji = '🏆'; message = 'LEGENDARY!'; }
+            else if (accuracy >= 80) { emoji = '🔥'; message = 'EXCELLENT!'; }
+            else if (accuracy >= 70) { emoji = '💪'; message = 'GREAT JOB!'; }
+            else if (accuracy >= 60) { emoji = '👍'; message = 'GOOD EFFORT!'; }
+            else { emoji = '📚'; message = 'KEEP PRACTICING!'; }
+
+            document.getElementById('emoji').textContent = emoji;
+            document.getElementById('message').textContent = message;
+
+            showDomainBreakdown();
+            showScreen('resultsScreen');
+        }
+
+        function showDomainBreakdown() {
+            const stats = document.getElementById('domainStats');
+            stats.innerHTML = '';
+
+            Object.keys(game.domains).forEach(domain => {
+                const d = game.domains[domain];
+                const pct = Math.round((d.correct / d.total) * 100);
+
+                stats.innerHTML += `
+                    <div class="domain-stat">
+                        <div><strong>${domain}</strong><div>${d.correct}/${d.total} correct</div></div>
+                        <div style="flex: 1; text-align: right;"><strong>${pct}%</strong></div>
+                    </div>
+                `;
+            });
+        }
+
+        function playAgain() {
+            startGame();
+        }
+
+        function goHome() {
+            showScreen('welcomeScreen');
+        }
+
+        console.log('Game loaded successfully!');
+    </script>
+</body>
+</html>
